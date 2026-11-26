@@ -1,0 +1,24 @@
+=== Preuve T11 ===
+Test          : V2 GetItem 001 projection autorisée
+Date (UTC)    : 2026-11-26T09:50:30Z
+Région        : eu-north-1
+Attendu       : AUTORISE
+Observé       : AUTORISE (code retour 0)
+Verdict       : CONFORME
+Décision      : Dossier 001 + attributs approuvés → Allow
+--- Commande ---
+aws dynamodb get-item --table-name NovaUsersTP2A --key '{"id":{"S":"001"}}' --consistent-read --projection-expression '#i,#u,#e' --expression-attribute-names '{"#i":"id","#u":"username","#e":"email"}' --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+{
+    "Item": {
+        "email": {
+            "S": "alice@example.com"
+        },
+        "id": {
+            "S": "001"
+        },
+        "username": {
+            "S": "alice"
+        }
+    }
+}

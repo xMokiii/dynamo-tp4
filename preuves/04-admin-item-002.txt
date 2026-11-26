@@ -1,0 +1,22 @@
+=== 04-admin-item-002 — 2026-11-26T09:47:14Z ===
+aws dynamodb get-item --table-name NovaUsersTP2A --key '{"id":{"S":"002"}}' --consistent-read --region eu-north-1 --profile tp2a-admin
+---
+{
+    "Item": {
+        "username": {
+            "S": "bob"
+        },
+        "id": {
+            "S": "002"
+        },
+        "email": {
+            "S": "bob@example.com"
+        },
+        "ssn": {
+            "S": "FICTIF-002"
+        },
+        "internal_note": {
+            "S": "Demonstration interne"
+        }
+    }
+}

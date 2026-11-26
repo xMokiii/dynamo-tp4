@@ -1,0 +1,8 @@
+=== 01-admin-identite — 2026-11-26T09:22:45Z ===
+aws sts get-caller-identity --profile tp2a-admin
+---
+{
+    "UserId": "AROA3GXH2BBX4G6OBH7AB:c4e8e4d8-00d1-709d-c958-0b6958500197",
+    "Account": "770359036015",
+    "Arn": "arn:aws:sts::770359036015:assumed-role/AccountFullAccessRole/c4e8e4d8-00d1-709d-c958-0b6958500197"
+}

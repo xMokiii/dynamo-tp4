@@ -1,0 +1,13 @@
+=== Preuve T12 ===
+Test          : V2 GetItem 002 projection autorisée
+Date (UTC)    : 2026-11-26T09:50:31Z
+Région        : eu-north-1
+Attendu       : REFUSE
+Observé       : REFUSE (code retour 254)
+Verdict       : CONFORME
+Décision      : Clé 002 hors dynamodb:LeadingKeys → refus
+--- Commande ---
+aws dynamodb get-item --table-name NovaUsersTP2A --key '{"id":{"S":"002"}}' --consistent-read --projection-expression '#i,#u,#e' --expression-attribute-names '{"#i":"id","#u":"username","#e":"email"}' --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetItem operation: User: arn:aws:iam::770359036015:user/tp2a-dynamo-reader is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A because no identity-based policy allows the dynamodb:GetItem action

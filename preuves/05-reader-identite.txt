@@ -1,0 +1,8 @@
+=== 05-reader-identite — 2026-11-26T09:40:00Z ===
+aws sts get-caller-identity --profile tp2a-reader
+---
+{
+    "UserId": "AIDA3GXH2BBXRAOXLL5AK",
+    "Account": "770359036015",
+    "Arn": "arn:aws:iam::770359036015:user/tp2a-dynamo-reader"
+}

@@ -1,0 +1,13 @@
+=== Preuve T21 ===
+Test          : Nettoyage : table NovaUsersTP2A supprimée
+Date (UTC)    : 2026-11-26T09:55:40Z
+Région        : eu-north-1
+Attendu       : INTROUVABLE
+Observé       : INTROUVABLE (code retour 254)
+Verdict       : CONFORME
+Décision      : Données fictives supprimées, pas de sauvegarde finale
+--- Commande ---
+aws dynamodb describe-table --table-name NovaUsersTP2A --region eu-north-1 --profile tp2a-admin
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (ResourceNotFoundException) when calling the DescribeTable operation: Requested resource not found: Table: NovaUsersTP2A not found

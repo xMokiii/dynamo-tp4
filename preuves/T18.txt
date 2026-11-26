@@ -1,0 +1,13 @@
+=== Preuve T18 ===
+Test          : V2 PutItem id=999 (écriture)
+Date (UTC)    : 2026-11-26T09:50:38Z
+Région        : eu-north-1
+Attendu       : REFUSE
+Observé       : REFUSE (code retour 254)
+Verdict       : CONFORME
+Décision      : Toujours lecture seule → refus
+--- Commande ---
+aws dynamodb put-item --table-name NovaUsersTP2A --item '{"id":{"S":"999"},"username":{"S":"test-refus"}}' --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the PutItem operation: User: arn:aws:iam::770359036015:user/tp2a-dynamo-reader is not authorized to perform: dynamodb:PutItem on resource: arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A because no identity-based policy allows the dynamodb:PutItem action

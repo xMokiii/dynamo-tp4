@@ -1,0 +1,12 @@
+=== 06-reader-permissions-initiales — 2026-11-26T09:40:01Z ===
+bash -c 'aws iam list-user-policies --user-name tp2a-dynamo-reader --profile tp2a-admin; aws iam list-attached-user-policies --user-name tp2a-dynamo-reader --profile tp2a-admin; aws iam list-groups-for-user --user-name tp2a-dynamo-reader --profile tp2a-admin'
+---
+{
+    "PolicyNames": []
+}
+{
+    "AttachedPolicies": []
+}
+{
+    "Groups": []
+}

@@ -1,0 +1,37 @@
+=== 11-policy-effective-v1 — 2026-11-26T09:46:50Z ===
+aws iam get-user-policy --user-name tp2a-dynamo-reader --policy-name TP2AFGAC --profile tp2a-admin
+---
+{
+    "UserName": "tp2a-dynamo-reader",
+    "PolicyName": "TP2AFGAC",
+    "PolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+            {
+                "Sid": "ReadPublicAttributes",
+                "Effect": "Allow",
+                "Action": [
+                    "dynamodb:GetItem",
+                    "dynamodb:Query",
+                    "dynamodb:Scan"
+                ],
+                "Resource": "arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A",
+                "Condition": {
+                    "ForAllValues:StringEquals": {
+                        "dynamodb:Attributes": [
+                            "id",
+                            "username",
+                            "email"
+                        ]
+                    },
+                    "StringEqualsIfExists": {
+                        "dynamodb:Select": "SPECIFIC_ATTRIBUTES"
+                    },
+                    "Null": {
+                        "dynamodb:Attributes": "false"
+                    }
+                }
+            }
+        ]
+    }
+}

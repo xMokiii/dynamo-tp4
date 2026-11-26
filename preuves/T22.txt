@@ -1,0 +1,13 @@
+=== Preuve T22 ===
+Test          : Nettoyage : utilisateur tp2a-dynamo-reader supprimé
+Date (UTC)    : 2026-11-26T09:55:41Z
+Région        : eu-north-1
+Attendu       : INTROUVABLE
+Observé       : INTROUVABLE (code retour 254)
+Verdict       : CONFORME
+Décision      : Identité technique et clé révoquées (fin de besoin)
+--- Commande ---
+aws iam get-user --user-name tp2a-dynamo-reader --profile tp2a-admin
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (NoSuchEntity) when calling the GetUser operation: The user with name tp2a-dynamo-reader cannot be found.

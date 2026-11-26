@@ -1,0 +1,29 @@
+=== Preuve T04 ===
+Test          : V1 Query id=001 projection autorisée
+Date (UTC)    : 2026-11-26T09:46:59Z
+Région        : eu-north-1
+Attendu       : AUTORISE
+Observé       : AUTORISE (code retour 0)
+Verdict       : CONFORME
+Décision      : Query sur attributs approuvés → Allow
+--- Commande ---
+aws dynamodb query --table-name NovaUsersTP2A --key-condition-expression '#i = :v' --expression-attribute-names '{"#i":"id","#u":"username","#e":"email"}' --expression-attribute-values '{":v":{"S":"001"}}' --projection-expression '#i,#u,#e' --select SPECIFIC_ATTRIBUTES --consistent-read --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+{
+    "Items": [
+        {
+            "email": {
+                "S": "alice@example.com"
+            },
+            "id": {
+                "S": "001"
+            },
+            "username": {
+                "S": "alice"
+            }
+        }
+    ],
+    "Count": 1,
+    "ScannedCount": 1,
+    "ConsumedCapacity": null
+}

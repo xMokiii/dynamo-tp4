@@ -1,0 +1,4 @@
+=== 00 Outils — 2026-11-26T09:19:26Z ===
+aws-cli/2.42.4 Python/3.14.10 Windows/11 exe/AMD64
+aws is /c/Program Files/Amazon/AWSCLIV2/aws
+Python 3.13.5

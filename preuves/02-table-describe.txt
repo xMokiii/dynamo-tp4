@@ -1,0 +1,15 @@
+=== 02-table-describe — 2026-11-26T09:47:11Z ===
+aws dynamodb describe-table --table-name NovaUsersTP2A --query 'Table.{Name:TableName,Status:TableStatus,Key:KeySchema,Billing:BillingModeSummary.BillingMode,Class:TableClassSummary.TableClass}' --region eu-north-1 --profile tp2a-admin
+---
+{
+    "Name": "NovaUsersTP2A",
+    "Status": "ACTIVE",
+    "Key": [
+        {
+            "AttributeName": "id",
+            "KeyType": "HASH"
+        }
+    ],
+    "Billing": "PAY_PER_REQUEST",
+    "Class": "STANDARD"
+}

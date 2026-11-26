@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadPublicAttributesDossier001",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query"
+      ],
+      "Resource": "arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A",
+      "Condition": {
+        "ForAllValues:StringEquals": {
+          "dynamodb:LeadingKeys": [
+            "001"
+          ],
+          "dynamodb:Attributes": [
+            "id",
+            "username",
+            "email"
+          ]
+        },
+        "StringEqualsIfExists": {
+          "dynamodb:Select": "SPECIFIC_ATTRIBUTES"
+        },
+        "Null": {
+          "dynamodb:Attributes": "false",
+          "dynamodb:LeadingKeys": "false"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+=== 12-policies-utilisateur-v2 — 2026-11-26T09:50:25Z ===
+bash -c 'aws iam list-user-policies --user-name tp2a-dynamo-reader --profile tp2a-admin; aws iam list-attached-user-policies --user-name tp2a-dynamo-reader --profile tp2a-admin; aws iam list-groups-for-user --user-name tp2a-dynamo-reader --profile tp2a-admin'
+---
+{
+    "PolicyNames": [
+        "TP2AFGAC"
+    ]
+}
+{
+    "AttachedPolicies": []
+}
+{
+    "Groups": []
+}

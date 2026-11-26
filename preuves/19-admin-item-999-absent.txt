@@ -1,0 +1,3 @@
+=== 19-admin-item-999-absent — 2026-11-26T09:50:38Z ===
+aws dynamodb get-item --table-name NovaUsersTP2A --key '{"id":{"S":"999"}}' --consistent-read --region eu-north-1 --profile tp2a-admin
+---

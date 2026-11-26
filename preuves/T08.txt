@@ -1,0 +1,13 @@
+=== Preuve T08 ===
+Test          : V1 --query côté client sans projection (anti-pattern)
+Date (UTC)    : 2026-11-26T09:47:05Z
+Région        : eu-north-1
+Attendu       : REFUSE
+Observé       : REFUSE (code retour 254)
+Verdict       : CONFORME
+Décision      : --query filtre après réception : AWS voit une lecture complète → refus
+--- Commande ---
+aws dynamodb get-item --table-name NovaUsersTP2A --key '{"id":{"S":"001"}}' --query 'Item.{id:id,username:username,email:email}' --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the GetItem operation: User: arn:aws:iam::770359036015:user/tp2a-dynamo-reader is not authorized to perform: dynamodb:GetItem on resource: arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A because no identity-based policy allows the dynamodb:GetItem action

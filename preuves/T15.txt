@@ -1,0 +1,13 @@
+=== Preuve T15 ===
+Test          : V2 Scan projection autorisée
+Date (UTC)    : 2026-11-26T09:50:35Z
+Région        : eu-north-1
+Attendu       : REFUSE
+Observé       : REFUSE (code retour 254)
+Verdict       : CONFORME
+Décision      : Scan retiré (il lit toutes les partitions, LeadingKeys inapplicable) → refus
+--- Commande ---
+aws dynamodb scan --table-name NovaUsersTP2A --projection-expression '#i,#u,#e' --expression-attribute-names '{"#i":"id","#u":"username","#e":"email"}' --select SPECIFIC_ATTRIBUTES --consistent-read --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the Scan operation: User: arn:aws:iam::770359036015:user/tp2a-dynamo-reader is not authorized to perform: dynamodb:Scan on resource: arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A because no identity-based policy allows the dynamodb:Scan action

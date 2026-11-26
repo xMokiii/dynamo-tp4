@@ -1,0 +1,5 @@
+.secrets/
+downloads/
+*.csv
+.DS_Store
+tp.env

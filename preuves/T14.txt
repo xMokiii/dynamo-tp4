@@ -1,0 +1,13 @@
+=== Preuve T14 ===
+Test          : V2 Query id=002 projection autorisée
+Date (UTC)    : 2026-11-26T09:50:33Z
+Région        : eu-north-1
+Attendu       : REFUSE
+Observé       : REFUSE (code retour 254)
+Verdict       : CONFORME
+Décision      : Partition 002 hors périmètre → refus
+--- Commande ---
+aws dynamodb query --table-name NovaUsersTP2A --key-condition-expression '#i = :v' --expression-attribute-names '{"#i":"id","#u":"username","#e":"email"}' --expression-attribute-values '{":v":{"S":"002"}}' --projection-expression '#i,#u,#e' --select SPECIFIC_ATTRIBUTES --consistent-read --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+
+aws: [ERROR]: An error occurred (AccessDeniedException) when calling the Query operation: User: arn:aws:iam::770359036015:user/tp2a-dynamo-reader is not authorized to perform: dynamodb:Query on resource: arn:aws:dynamodb:eu-north-1:770359036015:table/NovaUsersTP2A because no identity-based policy allows the dynamodb:Query action

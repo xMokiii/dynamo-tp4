@@ -1,0 +1,40 @@
+=== Preuve T05 ===
+Test          : V1 Scan projection autorisée (001 et 002 visibles)
+Date (UTC)    : 2026-11-26T09:47:01Z
+Région        : eu-north-1
+Attendu       : AUTORISE
+Observé       : AUTORISE (code retour 0)
+Verdict       : CONFORME
+Décision      : V1 limite les attributs, pas les personnes → les 2 dossiers sortent
+--- Commande ---
+aws dynamodb scan --table-name NovaUsersTP2A --projection-expression '#i,#u,#e' --expression-attribute-names '{"#i":"id","#u":"username","#e":"email"}' --select SPECIFIC_ATTRIBUTES --consistent-read --region eu-north-1 --profile tp2a-reader
+--- Sortie brute ---
+{
+    "Items": [
+        {
+            "email": {
+                "S": "alice@example.com"
+            },
+            "id": {
+                "S": "001"
+            },
+            "username": {
+                "S": "alice"
+            }
+        },
+        {
+            "email": {
+                "S": "bob@example.com"
+            },
+            "id": {
+                "S": "002"
+            },
+            "username": {
+                "S": "bob"
+            }
+        }
+    ],
+    "Count": 2,
+    "ScannedCount": 2,
+    "ConsumedCapacity": null
+}
